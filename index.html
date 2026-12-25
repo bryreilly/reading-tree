@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Christmas tree</title>
+<meta name="claude:search" content="A festive phonics game hub for young children: a snowy, lit-up Christmas tree where each of thirteen baubles opens a reading or writing game. Games cover blending and spelling short words, telling b and d apart, bossy magic e, two vowels walking, long and short oo, hard and soft c, the y rule, i before e, ir er ur, greedy le, tricky words and letter tracing, with spoken instructions and confetti celebrations. Large touch targets for tablets.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1b3d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(fonts/andika-latin-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(fonts/andika-latin-700.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:dark;--sky:#0d1b3d;--sky2:#1c2f63;--snow:#f4f8ff;--red:#e63946;--gold:#ffc93c;--pine:#1f8a4c;--pine2:#15693a;--ink:#14213d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--sky2),var(--sky) 70%);background-attachment:fixed;color:var(--snow);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.8;animation:fall var(--d) linear var(--w) infinite}
+@keyframes fall{to{transform:translate(var(--x),105vh)}}
+main{position:relative;z-index:1}
+header{text-align:center;padding:18px 16px 0}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0;font-weight:700;color:#fff}
+header p{margin:6px 0 0;opacity:.85}
+#tree{position:relative;width:min(94vw,640px,max(480px,calc((100svh - 60px)*.8)));aspect-ratio:4/5;margin:8px auto 0}
+#tree svg{position:absolute;inset:0;width:100%;height:100%}
+.bauble{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;min-width:58px;border:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8 0 8%,transparent 26%),radial-gradient(circle at 50% 55%,var(--c),color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 6px 14px #0007,inset 0 -6px 10px #0004;display:grid;place-items:center;padding:0;transition:transform .15s}
+.bauble::before{content:"";position:absolute;top:-9%;left:50%;width:22%;height:14%;transform:translateX(-50%);background:linear-gradient(#ffe49a,#c99a1e);border-radius:3px}
+.bauble b{font:700 clamp(15px,4vw,24px)/1 Andika,sans-serif;color:#fff;text-shadow:0 2px 3px #0006}
+.bauble span{position:absolute;top:100%;margin-top:4px;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1.2;font-size:13px;background:#0d1b3dcc;padding:1px 8px;border-radius:99px}
+.bauble em{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:13px;background:var(--gold);color:var(--ink);border-radius:99px;padding:0 6px;font-weight:700}
+@media(max-width:520px){.bauble span{display:none}}
+.bauble:hover,.bauble:active{transform:translate(-50%,-50%) scale(1.08) rotate(-4deg)}
+.bauble.soon{filter:saturate(.55) brightness(.85)}
+.bauble.live{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 22px 6px color-mix(in srgb,var(--c) 70%,#fff),inset 0 -6px 10px #0004}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:#fff;color:var(--ink);padding:12px 20px;border-radius:18px;max-width:min(92vw,440px);text-align:center;box-shadow:0 8px 24px #0006;transition:transform .3s;z-index:5}
+#toast.on{transform:translate(-50%,0)}
+#grown{max-width:880px;margin:40px auto 0;padding:24px 16px 48px;background:#fff;color:var(--ink);border-radius:28px 28px 0 0}
+#grown h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+#grown p{margin:0 0 14px;max-width:68ch}
+#grown ol{padding:0;margin:0;list-style:none;display:grid;gap:10px}
+#grown li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:#f1f4fb}
+#grown li i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 18px Andika,sans-serif;font-style:normal}
+#grown li small{display:block;color:#4a5574;font-size:15px}
+#grown li strong{font-weight:700}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+#vsel{font:inherit;font-size:16px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid #c9d2e8;max-width:100%;flex:1 1 220px;background:#fff;color:var(--ink)}
+#grown h3{font-size:22px;margin:28px 0 6px}
+.tip{background:#fff4d6;padding:12px 14px;border-radius:14px}
+.tag.coach{background:#7b2cbf}
+.tag{font-size:13px;background:var(--pine);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+/* game screen */
+#game{position:fixed;inset:0;z-index:3;background:radial-gradient(120% 80% at 50% 0%,#2a1d5c,var(--sky) 70%);display:none;flex-direction:column;overflow-y:auto}
+#game.on{display:flex}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.bar h2{flex:1;margin:0;font-size:clamp(22px,4.5vw,32px);line-height:1.1}
+.round{display:flex;gap:4px}
+.round i{width:16px;height:16px;border-radius:50%;background:#ffffff30}
+.round i.done{background:var(--gold)}
+.home{width:56px;height:56px;border-radius:50%;border:0;background:#ffffff22;font-size:26px}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:8px 16px 32px;text-align:center}
+.prompt{font-size:clamp(18px,3.6vw,24px);opacity:.9;margin:0}
+.word{display:flex;gap:10px;justify-content:center}
+.tile{width:clamp(64px,17vw,104px);aspect-ratio:1/1.1;border-radius:18px;border:0;background:#fff;color:var(--ink);font:700 clamp(40px,10vw,66px)/1 Andika,sans-serif;display:grid;place-items:center;position:relative;box-shadow:0 6px 0 #c9d2e8}
+.tile .dot{position:absolute;bottom:8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red)}
+.tile.lit{background:var(--gold)}
+.slot{background:#ffffff1c;box-shadow:inset 0 0 0 3px #ffffff55;color:#fff}
+.slot.full{background:#fff;color:var(--ink);box-shadow:0 6px 0 #c9d2e8}
+.slot.bad{animation:shake .4s;background:#ffd0d4}
+.slot.good{background:#c9f5d6}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.wand{background:linear-gradient(135deg,#06d6a0,#9b5de5);color:#fff;box-shadow:0 0 0 4px #fff8,0 6px 0 #5a3a99;animation:wiggle 1.4s ease-in-out infinite}
+.wand::after{content:"✦";position:absolute;top:-10px;right:-6px;font-size:22px;color:var(--gold)}
+@keyframes wiggle{50%{transform:rotate(-8deg) scale(1.06)}}
+.magic{background:#06d6a0;color:#fff;box-shadow:0 6px 0 #04a07a;animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-30px)}}
+.tile.named{background:var(--gold);animation:hop .5s .25s}
+.tile.named::before{content:"";position:absolute;bottom:10px;left:25%;right:25%;height:5px;border-radius:3px;background:var(--red)}
+.tile.wide{width:clamp(110px,30vw,180px)}
+.tile.quiet{background:#d6dbe8;color:#8a93ad}
+.tile.hot{color:var(--red);box-shadow:0 6px 0 #c9d2e8,inset 0 0 0 4px var(--red)}
+.word .tile{width:clamp(52px,14vw,96px);font-size:clamp(34px,8.5vw,62px)}
+.pair{width:clamp(96px,24vw,140px)!important}
+.pair.bad{animation:shake .4s;opacity:.4}
+.sort{display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:clamp(18px,3.6vw,22px);width:clamp(130px,30vw,190px)}
+.sort b{font:700 clamp(32px,7vw,48px)/1 Andika,sans-serif}
+.lew{gap:0;flex-wrap:nowrap}
+.lew .tile{width:clamp(40px,12vw,80px);font-size:clamp(28px,7.5vw,54px);margin:0 2px}
+.gap{width:clamp(18px,4vw,30px);min-height:clamp(70px,14vw,100px);border:0;background:transparent;border-left:4px dashed #ffffff40;margin:0 2px;padding:0}
+.gap:hover{border-left-color:var(--gold)}
+.gap.bad{border-left-color:var(--red);animation:shake .4s}
+.cut{width:6px;border-radius:3px;background:var(--gold);margin:0 12px}
+.pics{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.pic{width:clamp(110px,26vw,170px);aspect-ratio:1;border-radius:26px;border:0;background:#fff;font-size:clamp(60px,14vw,96px);line-height:1;box-shadow:0 7px 0 #c9d2e8;display:grid;place-items:center}
+.pic.bad{animation:shake .4s;opacity:.4}
+.pic.good{background:#c9f5d6}
+.big{font-size:clamp(64px,min(22vw,15vh),150px);line-height:1;width:clamp(110px,min(36vw,24vh),220px);aspect-ratio:1;border-radius:32px;background:#fff;display:grid;place-items:center;border:0;box-shadow:0 8px 0 #c9d2e8}
+.letters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px}
+.letters .tile{width:clamp(58px,14vw,84px);font-size:clamp(34px,8vw,52px)}
+.letters .tile.used{visibility:hidden}
+.btn{border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;font-size:20px;padding:12px 26px;min-height:56px;box-shadow:0 5px 0 #c99a1e}
+.btn.ghost{background:#ffffff22;color:#fff;box-shadow:none}
+.cheer{font-size:clamp(28px,6vw,44px);margin:0;line-height:1.1}
+.stars{font-size:46px;letter-spacing:6px;color:var(--gold)}
+.ball{width:clamp(120px,28vw,170px);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff,#dfe8f7 60%,#b9c7e2);color:var(--ink);font:700 clamp(26px,6.5vw,42px)/1 Andika,sans-serif;box-shadow:0 8px 16px #0005}
+.ball.bad{animation:shake .4s;opacity:.4}
+.ball.good{background:radial-gradient(circle at 35% 30%,#fff,#c9f5d6);transform:scale(1.12)}
+.hint{max-width:520px;background:#ffffff1f;border-radius:16px;padding:10px 14px;margin:0;font-size:18px}
+.trow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tpic{font-size:clamp(48px,10vw,80px)}
+#tc{border-radius:24px;touch-action:none;box-shadow:0 8px 0 #c9d2e8;background:#fff;cursor:crosshair}
+.praise{position:fixed;left:50%;top:38%;z-index:7;pointer-events:none;transform:translate(-50%,-50%);font:700 clamp(40px,10vw,76px)/1 Fredoka,sans-serif;color:var(--gold);-webkit-text-stroke:2px #fff;text-shadow:0 6px 0 #c2410c,0 10px 30px #000a;text-align:center;white-space:nowrap;animation:praise 1.9s cubic-bezier(.2,1.6,.4,1) forwards}
+.praise i{display:block;font-style:normal;font-size:1.4em;-webkit-text-stroke:0;text-shadow:none;margin-bottom:6px}
+@keyframes praise{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.conf{position:fixed;top:-20px;width:10px;height:16px;border-radius:2px;z-index:6;pointer-events:none;animation:conf 2s ease-in forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.stage.yay{animation:bounce .6s}
+@keyframes bounce{30%{transform:scale(1.05)}60%{transform:scale(.98)}}
+.prompt{cursor:pointer}
+.prompt::before{content:"🔊 ";font-size:.9em}
+#snow b{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 2.5s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.2}}
+.light{animation:tw 1.2s ease-in-out infinite alternate}
+#star{filter:drop-shadow(0 0 10px #ffd96a);transform-origin:200px 35px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#snow i.flake{width:auto;height:auto;background:none;color:#fff;font-size:var(--s);line-height:1}
+.burst{position:fixed;pointer-events:none;z-index:6;font-size:28px;color:var(--gold);animation:pop 1s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#snow i,.light,#star,.conf,.praise i{animation:none!important}.praise{animation:none;opacity:0}#snow i{display:none}.bauble.live{animation:none}.burst{display:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+<header>
+<h1>The Reading Tree</h1>
+<p>Tap a glowing bauble to play</p>
+</header>
+<div id="tree">
+<svg viewBox="0 0 400 500" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#27a55c"/><stop offset="1" stop-color="#156b3b"/></linearGradient></defs>
+<ellipse cx="200" cy="500" rx="230" ry="34" fill="#eef4ff"/>
+<rect x="176" y="430" width="48" height="50" rx="6" fill="#7a4a24"/>
+<path d="M200 205 L372 438 Q200 458 28 438 Z" fill="url(#g)"/>
+<path d="M200 112 L336 306 Q200 326 64 306 Z" fill="url(#g)"/>
+<path d="M200 38 L298 194 Q200 212 102 194 Z" fill="url(#g)"/>
+<g stroke="#fff" fill="none" stroke-linecap="round"><path d="M106 191 Q200 209 294 191 M70 303 Q200 323 330 303 M34 435 Q200 455 366 435" stroke-width="8"/><path d="M110 193 Q200 211 290 193 M74 305 Q200 325 326 305 M38 437 Q200 457 362 437" stroke-width="13" stroke-dasharray="0 17"/></g>
+<path d="M112 182 Q200 216 288 178 M78 292 Q200 332 324 288 M46 422 Q200 464 358 418" stroke="#2b2b2b" stroke-width="1.5" fill="none"/>
+<g id="lights"></g>
+<path id="star" d="M200 6 l9 20 22 2-17 14 6 21-20-12-20 12 6-21-17-14 22-2z" fill="#ffc93c" stroke="#fff3c4" stroke-width="2"/>
+<rect x="70" y="448" width="58" height="44" rx="5" fill="#e63946"/><rect x="95" y="448" width="8" height="44" fill="#ffc93c"/>
+<rect x="272" y="456" width="64" height="36" rx="5" fill="#3a86ff"/><rect x="300" y="456" width="8" height="36" fill="#fff"/>
+<rect x="232" y="468" width="36" height="26" rx="4" fill="#06d6a0"/><rect x="246" y="468" width="7" height="26" fill="#e63946"/>
+<rect x="134" y="470" width="34" height="24" rx="4" fill="#ffb703"/><rect x="147" y="470" width="7" height="24" fill="#fff"/>
+<g fill="#fff"><rect x="68" y="444" width="62" height="9" rx="4.5"/><rect x="270" y="452" width="68" height="8" rx="4"/><rect x="230" y="465" width="40" height="6" rx="3"/><rect x="132" y="467" width="38" height="6" rx="3"/></g>
+<path d="M0 492 Q60 470 120 488 T240 486 T400 482 V500 H0Z" fill="#fff"/>
+</svg>
+</div>
+<section id="grown" aria-labelledby="gh">
+<h2 id="gh">For grown-ups</h2>
+<p>Each bauble practises one step of systematic synthetic phonics, in roughly the order it is taught: blending and segmenting short words first, then the rules your coach is teaching (marked below), then tricky words and handwriting. Games are pitched at about ages 5 to 8 and use Australian spelling. Encourage your child to say each sound aloud, then blend them into the word.</p>
+<ol id="list"></ol>
+<h3>Voice</h3>
+<p>The voice comes from this device. The best one it has is picked for you, and you can change it here.</p>
+<div class="vrow"><select id="vsel" aria-label="Voice"></select><button class="btn" id="vtest">Test voice</button></div>
+<p class="tip"><strong>For a much more natural voice:</strong> on an iPad or iPhone, go to Settings, Accessibility, Spoken Content, Voices, English, and download an Australian voice marked Enhanced or Premium, such as Karen or Lee. On Android, install or update Speech Services by Google and download the English (Australia) voice. Then reopen this page and choose it above.</p>
+</section>
+</main>
+
+<section id="game" aria-live="polite">
+<div class="bar"><button class="home" id="home" aria-label="Back to the tree">🎄</button><h2 id="gt"></h2><div class="round" id="dots"></div></div>
+<div class="stage" id="stage"></div>
+</section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const GAMES=[
+ {id:'blend',sym:'c·a·t',name:'Blend It',c:'#ff8c42',x:42,y:25,live:1,focus:'Blending CVC words',d:'Read the sounds, push them together, tap the matching picture.'},
+ {id:'bd',sym:'b d',name:'b or d?',c:'#ff006e',x:58,y:25,live:1,focus:'Telling b and d apart',d:'Hear a word and see its picture, then tap the letter it starts with. A wrong tap shows the bed trick: b on the left, d on the right.'},
+ {id:'build',sym:'spell',name:'Build It',c:'#3a86ff',x:36,y:41,live:1,focus:'Segmenting and spelling',d:'Hear the word, tap letter tiles to build it sound by sound.'},
+ {id:'magic',short:'Magic e',sym:'a_e',name:'Bossy Magic e',c:'#06d6a0',x:64,y:41,live:1,coach:1,focus:'Split digraphs (a_e, i_e, o_e, u_e)',d:'Read cap, tap the bossy e, and watch it make the vowel say its name: cape.'},
+ {id:'vowels',short:'Two Vowels',sym:'oa',name:'Two Vowels Walking',c:'#f15bb5',x:24,y:58,live:1,coach:1,focus:'Vowel teams (ai, ee, ea, oa)',d:'When two vowels go walking, the first one does the talking. Pick the vowel pair for rain, boat, feet.'},
+ {id:'oo',short:'oo',sym:'oo',name:'Long or Short oo',c:'#3a0ca3',x:41,y:58,live:1,coach:1,focus:'The oo rule',d:'Sort words into long oo (moon, spoon) and short oo (book, foot).'},
+ {id:'softc',short:'Soft c',sym:'ce',name:'Hard or Soft c',c:'#ffb703',x:59,y:58,live:1,coach:1,focus:'The c rule',d:'c says s before e, i or y (ice, pencil, cent) and k everywhere else (cat, cup, crab).'},
+ {id:'yrule',short:'Y Rule',sym:'y',name:'Y Detective',c:'#ef476f',x:76,y:58,live:1,coach:1,focus:'The y rule',d:'y at the start says y (yawn), at the end of a short word says eye (sky), at the end of a longer word says ee (happy).'},
+ {id:'ie',sym:'ie',name:'i before e',c:'#7b2cbf',x:17,y:76,live:1,coach:1,focus:'i before e, except after c',d:'Choose ie or ei: thief, field, piece, but receipt and ceiling.'},
+ {id:'sisters',short:'Ugly Sisters',sym:'ur',name:'Three Ugly Sisters',c:'#e63946',x:33,y:76,live:1,coach:1,focus:'ir, er, ur',d:'All three say er. Pick the right sister for bird, fern and nurse.'},
+ {id:'le',sym:'-le',name:'Greedy le',c:'#9b5de5',x:50,y:76,live:1,coach:1,focus:'Consonant-le endings',d:'Greedy le grabs the letter before it: tap where table, apple and candle split (ta|ble, ap|ple, can|dle).'},
+ {id:'tricky',short:'Tricky Words',sym:'the',name:'Tricky Snowballs',c:'#00a6a6',x:67,y:76,live:1,focus:'Tricky (irregular) words',d:'Hear a tricky word like said, was or they, and tap the snowball that shows it.'},
+ {id:'trace',short:'Tracing',sym:'✎',name:'Letter Tracing',c:'#118ab2',x:83,y:76,live:1,focus:'Handwriting',d:'Trace over each letter with a finger until it is all coloured in. Sit with them the first few times to check they start each letter in the right place.'}
+];
+const P=x=>x[0].trim().split(/\s+/).map(t=>t.split(':'));
+const WORDS=P`cat:🐱 dog:🐶 pig:🐷 hen:🐔 sun:☀️ bed:🛏️ bus:🚌 fox:🦊 box:📦 bat:🦇 net:🥅 pen:🖊️ web:🕸️ bug:🐛 mug:☕ log:🪵 hat:🎩 van:🚐 rat:🐀 nut:🥜 pin:📌 jam:🍓 map:🗺️ cup:🥤 fan:🪭 ram:🐏 kid:🧒 man:👨 bin:🗑️ tin:🥫 pot:🪴 leg:🦵 lip:👄 bag:👜 cap:🧢 hut:🛖 jet:✈️ six:6️⃣ ten:🔟 sad:😢 dig:⛏️ wet:💦 hot:🥵 nap:😴 gas:⛽ red:🔴`;
+const BUILDX=P`sit: hop: run: fun: big: top: mud: zip: yes: mix: rag: tap: hum: kit: jog: dip: rub: fed: wig: lot: pet: sip: hug: tub: cot:`;
+const MAGIC=P`cap:🧢:cape:🦸 kit:🧰:kite:🪁 pin:📌:pine:🌲 tub:🛁:tube:🧪 man:👨:mane:🦁 cub:🐻:cube:🧊 plan:📝:plane:✈️ not:❌:note:🎵 hug:🤗:huge:🐘 cut:✂️:cute:🥰 tap:🚰:tape:📼 rob:🦹:robe:🥋 twin:👯:twine:🧶 cod:🐟:code:🔢 fin:🦈:fine:👍 can:🥫:cane:🦯 hop:🐇:hope:🤞 rod:🎣:rode:🏇 dim:🔅:dime:🪙`;
+const FILLS={
+ vowels:{choices:['ai','ee','ea','oa'],grp:t=>t==='ea'?'ee':t,talk:1,words:P`rain:🌧️:ai train:🚂:ai snail:🐌:ai nail:💅:ai paint:🎨:ai mail:📬:ai chain:⛓️:ai wait:⏳:ai pail:🪣:ai brain:🧠:ai rail:🛤️:ai tail:🐕:ai sail::ai
+feet:🦶:ee tree:🌳:ee bee:🐝:ee sheep:🐑:ee seed:🌱:ee three:3️⃣:ee green:🟢:ee queen:👸:ee sleep:😴:ee cheese:🧀:ee wheel:🛞:ee teeth:🦷:ee jeep:🚙:ee beef:🥩:ee sweet:🍬:ee
+seal:🦭:ea leaf:🍃:ea beach:🏖️:ea peach:🍑:ea tea:🍵:ea eat:🍽️:ea read:📖:ea sea:🌊:ea meat:🍖:ea bead:📿:ea clean:🧽:ea dream:💭:ea team::ea
+boat:⛵:oa goat:🐐:oa soap:🧼:oa coat:🧥:oa road:🛣️:oa toad:🐸:oa toast:🍞:oa foam:🫧:oa float:🛟:oa goal:🥅:oa moat:🏰:oa oak:🌳:oa loaf::oa`,ask:'Two vowels go walking. Which pair is missing?',why:(w,t)=>`The ${t[0]} does the talking and says its name. The ${t[1]} stays quiet.`},
+ ie:{choices:['ie','ei'],ask:'Which goes in: ie or ei?',why:(w,t)=>t==='ei'?'After c, the e goes first: ei!':'i before e!',
+  words:P`thief:🦹:ie field:🌾:ie piece:🧩:ie chief:👨‍🍳:ie shield:🛡️:ie pie:🥧:ie tie:👔:ie cried:😢:ie fried:🍳:ie flies:🪰:ie magpie:🐦‍⬛:ie cookie:🍪:ie movie:🎬:ie pixie:🧚:ie brownie:🍫:ie genie:🧞:ie shriek:😱:ie believe:🙏:ie friend:🧑‍🤝‍🧑:ie niece::ie brief:💼:ie
+receipt:🧾:ei receive:🎁:ei ceiling:💡:ei deceive::ei`},
+ sisters:{choices:['ir','er','ur'],ask:'Which ugly sister is in this word: ir, er or ur?',why:(w,t)=>`ir, er and ur all say er. This word uses ${t}.`,
+  words:P`bird:🐦:ir girl:👧:ir shirt:👕:ir first:🥇:ir skirt:👗:ir dirt:🟫:ir third:🥉:ir circle:⭕:ir stir:🥄:ir thirsty:🥤:ir birthday:🎂:ir swirl:🌀:ir fir:🌲:ir chirp:🐤:ir
+fern:🌿:er letter:✉️:er ladder:🪜:er tiger:🐯:er herd:🐄:er ruler:📏:er river:🏞️:er finger:☝️:er spider:🕷️:er number:🔢:er winter:❄️:er summer:☀️:er butter:🧈:er water:💧:er computer:💻:er jumper:🧥:er flower:🌸:er dinner:🍽️:er
+nurse:👩‍⚕️:ur purse:👛:ur turtle:🐢:ur church:⛪:ur surf:🏄:ur burn:🔥:ur hurt:🤕:ur curl:➰:ur fur:🐻:ur turkey:🦃:ur purple:🟣:ur curtain:🪟:ur burst:💥:ur turn:↩️:ur`}
+};
+const SORTS={
+ softc:{t:'c',ask:'What does the c say?',opts:[['k','c says k','🐱','cat'],['s','c says s','🏙️','city']],
+  why:(w,a)=>{const n=w[w.indexOf('c')+1];return a==='s'?`c then ${n}: soft c says s!`:`c then ${n||'nothing'}: c says k!`},
+  words:P`cup:🥤:k cake:🎂:k carrot:🥕:k cow:🐄:k candle:🕯️:k crab:🦀:k cookie:🍪:k cap:🧢:k car:🚗:k coat:🧥:k comb:🪮:k corn:🌽:k cactus:🌵:k clock:🕰️:k clown:🤡:k cloud:☁️:k castle:🏰:k cucumber:🥒:k crown:👑:k cupcake:🧁:k coconut:🥥:k camel:🐪:k canoe:🛶:k
+ice:🧊:s rice:🍚:s mice:🐭:s face:🙂:s pencil:✏️:s dice:🎲:s cent:🪙:s cereal:🥣:s circle:⭕:s circus:🎪:s bicycle:🚲:s cinema:🎬:s celery:🥬:s prince:🤴:s princess:👸:s dance:💃:s fence:🚧:s juice:🧃:s race:🏁:s centipede:🐛:s`},
+ yrule:{t:'y',ask:'What does the y say?',opts:[['y','y','🪀','yo-yo'],['eye','eye','🪰','fly'],['ee','ee','👶','baby']],
+  why:(w,a)=>a==='y'?'y at the start says y!':a==='eye'?'y at the end of a short word says eye!':'y at the end of a longer word says ee!',
+  words:P`yawn:🥱:y yak:🐃:y yell:📣:y yum:😋:y yolk:🍳:y yes:✅:y yarn:🧶:y yellow:🟡:y yoghurt:🥛:y yard::y yap::y
+sky:🌌:eye cry:😢:eye spy:🕵️:eye shy:🙈:eye my::eye dry:🏜️:eye fry:🍳:eye why:❓:eye sly:🦊:eye try::eye by::eye
+happy:😀:ee puppy:🐶:ee bunny:🐰:ee teddy:🧸:ee pony:🐴:ee lolly:🍭:ee funny:🤡:ee jelly:🍮:ee kitty:🐱:ee daddy:👨:ee mummy:👩:ee lady:👩:ee party:🥳:ee cherry:🍒:ee sunny:☀️:ee windy:🌬️:ee rainy:🌧️:ee tiny:🐜:ee`},
+ oo:{t:'oo',ask:'Is it a long oo or a short oo?',opts:[['long','long oo','🌙','moon'],['short','short oo','📖','book']],
+  why:(w,a)=>a==='long'?'Long oo, like moon!':'Short oo, like book!',
+  words:P`spoon:🥄:long boot:👢:long broom:🧹:long pool:🏊:long roof:🏠:long tooth:🦷:long goose:🪿:long zoo:🦁:long food:🍲:long moose:🫎:long school:🏫:long balloon:🎈:long scooter:🛴:long igloo:🧊:long kangaroo:🦘:long noodles:🍜:long rooster:🐓:long stool:🪑:long cool:😎:long moo:🐄:long snooze:😴:long
+foot:🦶:short hook:🪝:short wood:🪵:short cook:🧑‍🍳:short wool:🧶:short look:👀:short good:👍:short cookie:🍪:short hood::short woof:🐕:short brook:🏞️:short football:🏈:short notebook:📓:short stood::short took::short`}
+};
+const LE=P`table:🍽️ apple:🍎 candle:🕯️ puzzle:🧩 bottle:🍼 turtle:🐢 beetle:🪲 needle:🪡 eagle:🦅 bubble:🫧 purple:🟣 little:🤏 jungle:🌴 juggle:🤹 giggle:🤭 poodle:🐩 noodle:🍜 doodle:✏️ paddle:🛶 saddle:🐎 cattle:🐄 kettle:🫖 rattle:🪇 pebble:🪨 marble:🔵 uncle:👨 circle:⭕ people:👥 beagle:🐕 waffle:🧇 puddle:💧 bugle:🎺 maple:🍁 sparkle:✨ middle: simple: tumble: wobble: cradle: title:`;
+const TRICKY=P`the: I: was: said: to: you: my: they: are: he: she: we: me: be: of: all: some: come: one: have: like: do: so: no: go: here: there: where: what: who: when: were: your: could: would: should: because: people: little: oh: love: today: friend: once: two: does: many: any: again: school: about: put: push: pull: full: was: his: has: is: her: our: house: their: saw: water: want: walk: talk: Mr: Mrs:`.filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
+const LETTERS=P`a:🍎:apple b:⚽:ball c:🐱:cat d:🐶:dog e:🥚:egg f:🐟:fish g:🐐:goat h:🎩:hat i:🐜:insect j:🪼:jellyfish k:🪁:kite l:🍃:leaf m:🌙:moon n:🪺:nest o:🐙:octopus p:🐷:pig q:👸:queen r:🐰:rabbit s:☀️:sun t:🌳:tree u:☂️:umbrella v:🚐:van w:🕸️:web x:🦊:fox y:🪀:yo-yo z:🦓:zebra`;
+const BD=P`bat:🦇 bed:🛏️ bus:🚌 bag:👜 ball:⚽ banana:🍌 bee:🐝 bird:🐦 boat:⛵ book:📖 box:📦 bug:🐛 bear:🐻 bell:🔔 bike:🚲 bone:🦴 bread:🍞 butterfly:🦋 balloon:🎈 baby:👶 bun: big: dog:🐶 duck:🦆 dig:⛏️ dad:👨 doll:🪆 door:🚪 dice:🎲 dinosaur:🦕 dolphin:🐬 drum:🥁 doughnut:🍩 deer:🦌 dragon:🐉 diamond:💎 dress:👗 desk: dot: dish:🍽️ dance:💃 dream:💭`;
+const ROUNDS=8;
+const $=s=>document.querySelector(s);
+const bdOf=w=>/b/.test(w)&&!/d/.test(w)?'d':/d/.test(w)&&!/b/.test(w)?'b':null;
+const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let store={};try{store=JSON.parse(localStorage.getItem('readingTree.stars')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('readingTree.stars',JSON.stringify(store))}catch(e){}};
+
+/* snow */
+const snow=$('#snow');snow.innerHTML=Array.from({length:50},()=>`<b style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-delay:-${Math.random()*3}s"></b>`).join('')+Array.from({length:150},(_,i)=>{const big=i%6===0;return `<i class="${big?'flake':''}" style="left:${Math.random()*100}%;--s:${big?12+Math.random()*14:2+Math.random()*6}px;--d:${(big?9:6)+Math.random()*9}s;--w:-${Math.random()*15}s;--x:${(Math.random()-.5)*120}px;opacity:${.5+Math.random()*.5}">${big?'❄':''}</i>`}).join('');
+const lg=document.getElementById('lights'),LC=['#ff4d4d','#ffd23f','#3ad1ff','#7dff7a','#ff7ae0'];let li=0;
+for(const [a,b,c] of [[[112,182],[200,216],[288,178]],[[78,292],[200,332],[324,288]],[[46,422],[200,464],[358,418]]])for(let t=.04;t<1;t+=.08){const x=(1-t)**2*a[0]+2*(1-t)*t*b[0]+t*t*c[0],y=(1-t)**2*a[1]+2*(1-t)*t*b[1]+t*t*c[1];lg.insertAdjacentHTML('beforeend',`<circle class="light" cx="${x.toFixed(1)}" cy="${(y+3).toFixed(1)}" r="5" fill="${LC[li%5]}" style="animation-delay:-${(li++*0.37)%1.2}s"/>`)}
+
+/* voice */
+let voice=null,voices=[];
+const vScore=x=>{const l=x.lang.replace('_','-');return (l==='en-AU'?30:l==='en-GB'?20:l==='en-NZ'?18:10)+(/natural|neural|premium|enhanced|siri|online/i.test(x.name)?60:0)+(/google/i.test(x.name)?15:0)+(/compact|espeak/i.test(x.name)?-40:0)};
+const pickVoice=()=>{try{
+ voices=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>vScore(b)-vScore(a));
+ let saved='';try{saved=localStorage.getItem('readingTree.voice')||''}catch(e){}
+ voice=voices.find(x=>x.name===saved)||voices[0]||null;
+ const sel=document.getElementById('vsel');
+ if(sel){sel.innerHTML=voices.map(x=>`<option>${x.name.replace(/[<&]/g,'')}</option>`).join('')||'<option>Device default</option>';if(voice)sel.value=voice.name}
+}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();for(const x of [].concat(t)){const u=new SpeechSynthesisUtterance(x);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-AU';u.rate=.85;u.pitch=1.05;speechSynthesis.speak(u)}}catch(e){}};
+$('#vsel').onchange=e=>{voice=voices.find(x=>x.name===e.target.value)||voice;try{localStorage.setItem('readingTree.voice',voice.name)}catch(er){}say('Hello! Let us read together.')};
+$('#vtest').onclick=()=>say('Hello! Can you read this word? Cape.');
+
+/* sounds */
+let ac;
+const tone=(f,t=0,len=.18,type='sine')=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+len);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+len)}catch(e){}};
+const yay=()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,i*.09,.3))};
+const oops=()=>{tone(220,0,.2,'triangle');tone(196,.15,.25,'triangle')};
+const tap=()=>tone(660,0,.06,'triangle');
+const burst=el=>{const r=el.getBoundingClientRect();for(let i=0;i<12;i++){const s=document.createElement('div');s.className='burst';s.textContent='★';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';s.style.setProperty('--x',(Math.random()-.5)*260+'px');s.style.setProperty('--y',(Math.random()-.5)*260+'px');document.body.append(s);setTimeout(()=>s.remove(),1000)}};
+
+/* tree */
+const drawTree=()=>{
+ $('#tree').querySelectorAll('.bauble').forEach(b=>b.remove());
+ $('#tree').insertAdjacentHTML('beforeend',GAMES.map(g=>`<button class="bauble ${g.live?'live':'soon'}" data-id="${g.id}" style="left:${g.x}%;top:${g.y}%;--c:${g.c}" aria-label="${g.name}${g.live?'':' (coming soon)'}"><b>${g.sym}</b><span>${g.short||g.name}</span>${store[g.id]?`<em>★${store[g.id]}</em>`:''}</button>`).join(''));
+};
+drawTree();
+$('#list').innerHTML=GAMES.map(g=>`<li><i style="--c:${g.c}">${g.sym}</i><div><strong>${g.name}</strong>${g.live?'<span class="tag">Ready to play</span>':''}${g.coach?'<span class="tag coach">Coach&#39;s rule</span>':''}<small>${g.focus}. ${g.d}</small></div></li>`).join('');
+let tt;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+$('#tree').addEventListener('click',e=>{const b=e.target.closest('.bauble');if(!b)return;const g=GAMES.find(x=>x.id===b.dataset.id);tap();if(g.live)start(g);else{toast(`${g.name} is still being wrapped. Coming soon!`);say(`${g.name}. Coming soon!`)}});
+
+/* game shell */
+let cur,round,deck,score;
+const stage=$('#stage');
+const dots=()=>{$('#dots').innerHTML=Array.from({length:ROUNDS},(_,i)=>`<i class="${i<round?'done':''}"></i>`).join('')};
+/* rotate: words not seen recently come first */
+function pickDeck(id,items){
+ const seen=new Set((store.seen||{})[id]||[]);
+ let fresh=items.filter(x=>!seen.has(x[0]));
+ if(fresh.length<ROUNDS){store.seen=store.seen||{};store.seen[id]=[];fresh=items;seen.clear()}
+ return [...shuffle(fresh),...shuffle(items.filter(x=>seen.has(x[0])))];
+}
+function mark(id,w){store.seen=store.seen||{};(store.seen[id]=store.seen[id]||[]).push(w);save()}
+function start(g){cur=g;round=0;score=0;deck=pickDeck(g.id,g.id==='magic'?MAGIC:g.id==='le'?LE:g.id==='build'?WORDS.concat(BUILDX):g.id==='tricky'?TRICKY:g.id==='bd'?BD:g.id==='trace'?LETTERS:FILLS[g.id]?FILLS[g.id].words:SORTS[g.id]?SORTS[g.id].words:WORDS);$('#gt').textContent=g.name;$('#game').classList.add('on');document.body.style.overflow='hidden';next()}
+const AUTO=new Set(['bd','build','vowels','ie','sisters','le','tricky']);
+function next(){dots();if(round>=ROUNDS)return finish();(SORTS[cur.id]?sortRound:FILLS[cur.id]?fillRound:{blend:blendRound,build:buildRound,magic:magicRound,le:leRound,tricky:trickyRound,bd:bdRound,trace:traceRound}[cur.id])(deck[round]);
+ const pr=stage.querySelector('.prompt'),lines=[];
+ if(round===0)lines.push(cur.name+'!');
+ if(pr&&round===0)lines.push(pr.textContent);
+ if(AUTO.has(cur.id))lines.push(deck[round][0]);
+ setTimeout(()=>say(lines),round===0?150:300);
+}
+stage.addEventListener('click',e=>{const pr=e.target.closest('.prompt');if(pr)say(pr.textContent)});
+const PRAISE=['Brilliant!','You got it!','Super reading!','Ho ho ho, correct!','Amazing!','Fantastic!','Well done!','Superstar!','Ripper!','Wonderful!'];
+const ICONS=['🎅','⛄','🦌','🎁','⭐','🔔','🍪','🎄'];
+function won(el,lines=[]){score++;mark(cur.id,deck[round][0]);round++;
+ const pz=PRAISE[Math.random()*PRAISE.length|0];
+ jingle();burst(el);confetti();
+ const d=document.createElement('div');d.className='praise';d.innerHTML=`<i>${ICONS[Math.random()*ICONS.length|0]}</i>${pz}`;document.body.append(d);setTimeout(()=>d.remove(),1900);
+ stage.classList.add('yay');setTimeout(()=>stage.classList.remove('yay'),700);
+ say([pz,...lines]);setTimeout(next,2900)}
+function confetti(){if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;const C=['#e63946','#ffc93c','#06d6a0','#3a86ff','#f15bb5','#fff'];
+ for(let i=0;i<70;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=C[i%C.length];c.style.setProperty('--r',(Math.random()*720-360)+'deg');c.style.setProperty('--dx',(Math.random()*120-60)+'px');c.style.animationDuration=1.4+Math.random()*1.2+'s';c.style.animationDelay=Math.random()*.3+'s';document.body.append(c);setTimeout(()=>c.remove(),3000)}}
+function jingle(){const E=659,G=784,C=523,D=587;[[E,0],[E,.14],[E,.28],[E,.5],[E,.64],[E,.78],[E,1],[G,1.14],[C,1.28],[D,1.42],[E,1.56]].forEach(([f,t],i)=>{tone(f,t,i===10?.6:.22,'triangle');tone(f*2,t,.12)})}
+function finish(){
+ store[cur.id]=(store[cur.id]||0)+1;save();drawTree();
+ stage.innerHTML=`<p class="cheer">Fantastic reading!</p><div class="stars">★★★</div><p class="prompt">You earned a star for ${cur.name}.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="btn" id="again">Play again</button><button class="btn ghost" id="back">Back to the tree</button></div>`;
+ say(['Fantastic reading!',`You earned a star for ${cur.name}.`]);
+ $('#again').onclick=()=>start(cur);$('#back').onclick=close;
+}
+function close(){$('#game').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
+$('#home').onclick=close;
+
+/* Blend It: read the word, pick the picture */
+function blendRound([w,p]){
+ const bd=bdOf(w),rest=shuffle(WORDS.filter(x=>x[0]!==w)),twin=bd?rest.find(x=>x[0].includes(bd)):null;
+ const opts=shuffle([[w,p],...(twin?[twin]:[]),...rest.filter(x=>x!==twin)].slice(0,3));
+ stage.innerHTML=`<p class="prompt">Say each sound, then blend them. Which picture is it?</p>
+ <div class="word">${[...w].map((l,i)=>`<button class="tile" data-i="${i}" aria-label="letter ${l}">${l}<span class="dot"></span></button>`).join('')}</div>
+ <div class="pics">${opts.map(o=>`<button class="pic" data-w="${o[0]}" aria-label="picture">${o[1]}</button>`).join('')}</div>`;
+ stage.querySelectorAll('.word .tile').forEach(t=>t.onclick=()=>{tap();t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),600)});
+ let done=false;
+ stage.querySelectorAll('.pic').forEach(b=>b.onclick=()=>{
+  if(done)return;
+  if(b.dataset.w===w){done=true;b.classList.add('good');stage.querySelectorAll('.word .tile').forEach(t=>t.classList.add('lit'));won(b,[w])}
+  else{oops();b.classList.add('bad');b.disabled=true}
+ });
+}
+
+/* Bossy Magic e: add the e, the vowel says its name, pick the picture */
+function magicRound([sw,sp,lw,lp]){
+ const v=[...sw].findIndex(l=>'aeiou'.includes(l));
+ stage.innerHTML=`<p class="prompt" id="mp">Read the word. Then tap the bossy e!</p>
+ <div class="word" id="mw">${[...sw].map((l,i)=>`<button class="tile" data-i="${i}" aria-label="letter ${l}">${l}<span class="dot"></span></button>`).join('')}<button class="tile wand" id="me" aria-label="Add the bossy e">e</button></div>
+ <div class="pics" id="mpics"></div>`;
+ stage.querySelectorAll('#mw .tile:not(.wand)').forEach(t=>t.onclick=()=>{tap();t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),600)});
+ $('#me').onclick=()=>{
+  const e=$('#me');e.onclick=null;e.classList.remove('wand');e.classList.add('magic');tone(1046,0,.15);tone(1318,.12,.25);
+  const vt=stage.querySelectorAll('#mw .tile')[v];vt.classList.add('named');vt.querySelector('.dot').remove();e.querySelector?.('.dot')?.remove();
+  $('#mp').textContent=`Bossy e makes the ${sw[v]} say its name! What does it say now?`;if(round===0)say($('#mp').textContent);
+  const opts=shuffle([[sw,sp],[lw,lp]]);let done=false;
+  $('#mpics').innerHTML=opts.map(o=>`<button class="pic" data-w="${o[0]}" aria-label="picture">${o[1]}</button>`).join('');
+  stage.querySelectorAll('.pic').forEach(b=>b.onclick=()=>{if(done)return;
+   if(b.dataset.w===lw){done=true;b.classList.add('good');won(b,[sw,lw+'!'])}else{oops();b.classList.add('bad');b.disabled=true}});
+ };
+}
+
+/* Fill games: pick the missing letter pair */
+function fillRound([w,p,team]){
+ const F=FILLS[cur.id],i=w.indexOf(team),g=F.grp||(t=>t);
+ const seen=new Set([g(team)]);
+ const opts=shuffle([team,...shuffle(F.choices).filter(t=>!seen.has(g(t))&&seen.add(g(t)))]);
+ const letters=fill=>[...w].map((l,k)=>k===i?(fill?`<span class="tile named">${l}</span>`:`<span class="tile slot wide">?</span>`):k===i+1?(fill?`<span class="tile ${F.talk?'quiet':'named'}">${l}</span>`:''):`<span class="tile">${l}</span>`).join('');
+ stage.innerHTML=`<p class="prompt" id="vp">${F.ask}</p>
+ <button class="big" id="pic" aria-label="Hear the word">${p||'🔊'}</button>
+ <div class="word" id="vw">${letters(false)}</div>
+ <div class="letters">${opts.map(o=>`<button class="tile pair" data-o="${o}">${o}</button>`).join('')}</div>`;
+ $('#pic').onclick=()=>say(w);
+ let done=false;
+ stage.querySelectorAll('.pair').forEach(b=>b.onclick=()=>{if(done)return;
+  if(b.dataset.o===team){done=true;$('#vw').innerHTML=letters(true);$('#vp').textContent=F.why(w,team);won($('#vw'),[F.why(w,team),w])}
+  else{oops();b.classList.add('bad');b.disabled=true}});
+}
+
+/* Greedy le: tap the gap where the word splits */
+function leRound([w,p]){
+ const cut=w.length-3;
+ const draw=split=>[...w].map((l,k)=>(k&&!split?`<button class="gap" data-k="${k}" aria-label="split before ${l}"></button>`:'')+(split&&k===cut?'<span class="cut"></span>':'')+`<span class="tile ${k>=cut?(split?'named':''):''}">${l}</span>`).join('');
+ stage.innerHTML=`<p class="prompt" id="lp">Greedy le grabs the letter before it. Tap where the word splits.</p>
+ <button class="big" id="pic" aria-label="Hear the word">${p||'🔊'}</button>
+ <div class="word lew" id="lw">${draw(false)}</div>`;
+ $('#pic').onclick=()=>say(w);
+ let done=false;
+ stage.querySelectorAll('.gap').forEach(g=>g.onclick=()=>{if(done)return;
+  if(+g.dataset.k===cut){done=true;$('#lw').innerHTML=draw(true);$('#lp').textContent=`${w.slice(0,cut)} | ${w.slice(cut)}. The le grabbed the ${w[cut]}!`;won($('#lw'),[`${w.slice(0,cut)}. ${w.slice(cut)}. ${w}.`,`Greedy le grabbed the ${w[cut]}!`])}
+  else{oops();g.classList.add('bad');g.disabled=true}});
+}
+
+/* b or d: which letter does the word start with? */
+function bdRound([w,p]){
+ stage.innerHTML=`<p class="prompt" id="bp">Listen. Does it start with b or d?</p>
+ <button class="big" id="pic" aria-label="Hear the word">${p||'🔊'}</button>
+ <div class="word" id="bw">${[...w].map((l,k)=>`<span class="tile ${k?'':'slot'}">${k?l:'?'}</span>`).join('')}</div>
+ <div class="letters">${shuffle(['b','d']).map(l=>`<button class="tile pair" data-l="${l}">${l}</button>`).join('')}</div>
+ <p class="hint" id="bh" hidden>Make a bed with your hands: thumbs up, fists together. Your left hand is b, your right hand is d.</p>`;
+ $('#pic').onclick=()=>say(w);
+ let done=false;
+ stage.querySelectorAll('.pair').forEach(b=>b.onclick=()=>{if(done)return;
+  if(b.dataset.l===w[0]){done=true;$('#bw').innerHTML=[...w].map((l,k)=>`<span class="tile ${k?'':'named'}">${l}</span>`).join('');won($('#bw'),[w])}
+  else{oops();b.classList.add('bad');b.disabled=true;const h=$('#bh');h.hidden=false;say(h.textContent)}});
+}
+
+/* Tricky Snowballs: hear the word, tap its snowball */
+function trickyRound([w]){
+ const others=shuffle(TRICKY.filter(x=>x[0]!==w).map(x=>x[0]));
+ const bd=bdOf(w.toLowerCase()),twin=bd?others.filter(x=>x.includes(bd)).slice(0,1):[];
+ const near=[...twin,...others.filter(x=>x[0].toLowerCase()===w[0].toLowerCase()||x.length===w.length)];
+ const opts=shuffle([w,...[...new Set([...near.slice(0,2),...others])].slice(0,3)]);
+ stage.innerHTML=`<p class="prompt">Listen, then tap the snowball with the tricky word.</p>
+ <button class="btn ghost" id="hear">🔊 Hear it again</button>
+ <div class="pics">${opts.map(o=>`<button class="ball" data-w="${o}">${o}</button>`).join('')}</div>`;
+ $('#hear').onclick=()=>say(w);
+ let done=false;
+ stage.querySelectorAll('.ball').forEach(b=>b.onclick=()=>{if(done)return;
+  if(b.dataset.w===w){done=true;b.classList.add('good');won(b,[w])}
+  else{oops();b.classList.add('bad');b.disabled=true;say(b.dataset.w)}});
+}
+
+/* Letter Tracing: colour in the grey letter with a finger */
+function traceRound([l,p,word]){
+ stage.innerHTML=`<p class="prompt">Trace the letter ${l} with your finger. It starts the word ${word}.</p>
+ <div class="trow"><span class="tpic">${p}</span><canvas id="tc" aria-label="Tracing area for the letter ${l}"></canvas></div>
+ <div class="trow"><button class="btn ghost" id="tclear">Start again</button><button class="btn" id="tdone">I'm done</button></div>`;
+ if(l==='x')stage.querySelector('.prompt').textContent='Trace the letter x with your finger. It is at the end of fox.';
+ const cv=$('#tc'),W=Math.round(Math.min(innerWidth*.72,innerHeight*.5,420)),dpr=window.devicePixelRatio||1,S=W*dpr;
+ cv.style.width=cv.style.height=W+'px';cv.width=cv.height=S;
+ const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+ const mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;return c};
+ const mask=mk(),ink=mk(),mx=mask.getContext('2d'),ix=ink.getContext('2d');
+ const font=`700 ${S*.78}px Andika, sans-serif`;
+ const drawLetter=c=>{c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(l,S/2,S*.72)};
+ const paint=()=>{ctx.clearRect(0,0,S,S);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,S,S);
+  ctx.strokeStyle='#e3e8f4';ctx.lineWidth=2*dpr;for(const y of [.2,.46,.72]){ctx.setLineDash(y===.46?[8*dpr,8*dpr]:[]);ctx.beginPath();ctx.moveTo(0,S*y);ctx.lineTo(S,S*y);ctx.stroke()}ctx.setLineDash([]);
+  ctx.fillStyle='#c9d2e8';drawLetter(ctx);ctx.drawImage(ink,0,0)};
+ const ready=()=>{mx.fillStyle='#000';mx.clearRect(0,0,S,S);drawLetter(mx);paint()};
+ (document.fonts&&document.fonts.load?document.fonts.load(`700 40px Andika`).catch(()=>{}):Promise.resolve()).then(ready);
+ ix.lineCap=ix.lineJoin='round';ix.lineWidth=S*.1;ix.strokeStyle='rgba(255,140,66,.85)';
+ let last=null,done=false;
+ const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]};
+ cv.onpointerdown=e=>{if(done)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}last=pos(e);ix.beginPath();ix.moveTo(...last);ix.lineTo(...last);ix.stroke();paint()};
+ cv.onpointermove=e=>{if(!last||done)return;const q=pos(e);ix.beginPath();ix.moveTo(...last);ix.lineTo(...q);ix.stroke();last=q;paint()};
+ cv.onpointerup=cv.onpointercancel=()=>{if(!last)return;last=null;check(false)};
+ const score=()=>{const m=mx.getImageData(0,0,S,S).data,k=ix.getImageData(0,0,S,S).data;let L=0,C=0,O=0;const st=4*Math.max(1,Math.round(3*dpr));
+  for(let i=3;i<m.length;i+=st){const a=m[i]>100,b=k[i]>40;if(a){L++;if(b)C++}else if(b)O++}return [C/(L||1),C/((C+O)||1)]};
+ function check(asked){if(done)return;let cov,prec;try{[cov,prec]=score()}catch(e){cov=1;prec=1}
+  if(cov>.66&&prec>.33){done=true;ix.globalCompositeOperation='source-in';ix.fillStyle='#06d6a0';ix.fillRect(0,0,S,S);paint();won(cv,[`${l}, for ${word}!`])}
+  else if(asked){oops();say(cov<=.66?'Keep going! Colour in all of the grey letter.':'Try to stay on the grey letter. Tap start again to have another go.')}}
+ $('#tclear').onclick=()=>{if(done)return;ix.clearRect(0,0,S,S);paint()};
+ $('#tdone').onclick=()=>check(true);
+}
+
+/* Sort games: hard/soft c, y rule, ie */
+function sortRound([w,p,ans]){
+ const S=SORTS[cur.id],at=w.indexOf(S.t);
+ stage.innerHTML=`<p class="prompt" id="sp">${S.ask}</p>
+ <button class="big" id="pic" aria-label="Hear the word">${p||'🔊'}</button>
+ <div class="word">${[...w].map((l,k)=>`<span class="tile ${k>=at&&k<at+S.t.length?'hot':''} ${k===at+S.t.length&&cur.id==='softc'?'nx':''}">${l}</span>`).join('')}</div>
+ <div class="pics">${S.opts.map(o=>`<button class="pic sort" data-a="${o[0]}"><b>${o[1]}</b><span>${o[2]} ${o[3]}</span></button>`).join('')}</div>`;
+ $('#pic').onclick=()=>say(w);
+ let done=false;
+ stage.querySelectorAll('.sort').forEach(b=>b.onclick=()=>{if(done)return;
+  if(b.dataset.a===ans){done=true;b.classList.add('good');stage.querySelectorAll('.nx').forEach(t=>t.classList.add('lit'));$('#sp').textContent=S.why(w,ans);won(b,[w,S.why(w,ans)])}
+  else{oops();b.classList.add('bad');b.disabled=true}});
+}
+
+/* Build It: hear and see the picture, spell it */
+function buildRound([w,p]){
+ const pool='abcdefghijklmnoprstuvwxyz'.split('').filter(l=>!w.includes(l));
+ const bd=bdOf(w),extra=bd?[bd,...shuffle(pool.filter(l=>l!==bd)).slice(0,2)]:shuffle(pool).slice(0,3);
+ const tiles=shuffle([...w,...extra]);
+ const slots=Array(w.length).fill(null);
+ stage.innerHTML=`<p class="prompt">Tap the picture to hear the word. Build it sound by sound.</p>
+ <button class="big" id="pic" aria-label="Hear the word">${p||'🔊'}</button>
+ <div class="word" id="slots">${slots.map((_,i)=>`<button class="tile slot" data-s="${i}" aria-label="space ${i+1}"></button>`).join('')}</div>
+ <div class="letters">${tiles.map((l,i)=>`<button class="tile" data-t="${i}">${l}</button>`).join('')}</div>`;
+ const sEls=[...stage.querySelectorAll('.slot')],tEls=[...stage.querySelectorAll('.letters .tile')];
+ $('#pic').onclick=()=>say(w);
+ const paint=()=>sEls.forEach((s,i)=>{s.textContent=slots[i]==null?'':tiles[slots[i]];s.classList.toggle('full',slots[i]!=null);s.classList.remove('bad','good')});
+ tEls.forEach((t,i)=>t.onclick=()=>{
+  const k=slots.indexOf(null);if(k<0)return;tap();slots[k]=i;t.classList.add('used');paint();
+  if(!slots.includes(null))check();
+ });
+ sEls.forEach((s,k)=>s.onclick=()=>{if(slots[k]==null)return;tEls[slots[k]].classList.remove('used');slots[k]=null;paint()});
+ function check(){
+  if(slots.map(i=>tiles[i]).join('')===w){sEls.forEach(s=>s.classList.add('good'));won($('#slots'),[w])}
+  else{oops();setTimeout(()=>{slots.forEach((t,k)=>{if(tiles[t]!==w[k]){sEls[k].classList.add('bad');setTimeout(()=>{tEls[t].classList.remove('used');slots[k]=null;paint()},450)}})},150)}
+ }
+}
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
